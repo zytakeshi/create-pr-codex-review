@@ -26,7 +26,7 @@ In Claude Code:
 
 ```
 /create-pr                          # commit, push, create PR, wait for review
-/create-pr and merge                # same + auto-merge after review passes
+/create-pr and merge                # also request merge after review
 /create-pr fix: update auth service # with a custom commit hint
 /create-pr bump minor               # force a minor version bump
 /create-pr no version bump          # skip the automatic version bump
@@ -70,8 +70,8 @@ sequenceDiagram
     Codex->>GH: all clear
     GH->>Claude: no new comments
 
-    Claude-->>You: "All clear. Merge?"
-    You->>Claude: y
+    Claude-->>You: "All clear."
+    Note over Claude: Merge when requested or pre-authorized; otherwise ask
     Claude->>GH: gh pr merge --squash
     Claude-->>You: "Merged!"
 ```
@@ -111,7 +111,7 @@ flowchart TD
     H --> I{New comments?}
     I -->|Yes| C
     I -->|No| J["Phase 5: Merge
-    confirm with user
+    merge if requested or authorized by repo policy; otherwise confirm
     gh pr merge --squash
     verify merge status"]
 ```

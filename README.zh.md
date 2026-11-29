@@ -26,7 +26,7 @@ npx skills add zytakeshi/create-pr-codex-review -g
 
 ```
 /create-pr                          # 提交、推送、创建 PR、等待审查
-/create-pr and merge                # 同上 + 审查通过后自动合并
+/create-pr and merge                # 同上 + 同时请求在审查后合并
 /create-pr fix: update auth service # 附带自定义提交信息
 /create-pr bump minor               # 强制 minor 版本号递增
 /create-pr no version bump          # 跳过自动版本号递增
@@ -70,8 +70,8 @@ sequenceDiagram
     Codex->>GH: 全部通过
     GH->>Claude: 无新评论
 
-    Claude-->>You: 「全部通过，是否合并？」
-    You->>Claude: y
+    Claude-->>You: 「审查通过」
+    Note over Claude: 用户已请求或仓库策略允许时合并，否则先确认
     Claude->>GH: gh pr merge --squash
     Claude-->>You: 「已合并！」
 ```
@@ -111,7 +111,7 @@ flowchart TD
     H --> I{有新评论？}
     I -->|是| C
     I -->|没有| J["Phase 5: 合并
-    向你确认
+    用户已请求或仓库策略允许时合并，否则先确认
     gh pr merge --squash
     验证合并状态"]
 ```

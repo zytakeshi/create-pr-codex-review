@@ -26,7 +26,7 @@ Claude Code で入力:
 
 ```
 /create-pr                          # コミット、プッシュ、PR作成、レビュー待機
-/create-pr and merge                # 同上 + レビュー通過後に自動マージ
+/create-pr and merge                # 同上 + レビュー後のマージも依頼
 /create-pr fix: update auth service # カスタムコミットメッセージ付き
 /create-pr bump minor               # minor バージョン更新を強制
 /create-pr no version bump          # 自動バージョン更新をスキップ
@@ -70,8 +70,8 @@ sequenceDiagram
     Codex->>GH: 問題なし
     GH->>Claude: 新しいコメントなし
 
-    Claude-->>You: 「全て通過。マージしますか？」
-    You->>Claude: y
+    Claude-->>You: 「レビュー完了」
+    Note over Claude: 依頼済み、またはリポジトリの条件を満たせばマージ。それ以外は確認
     Claude->>GH: gh pr merge --squash
     Claude-->>You: 「マージ完了！」
 ```
@@ -111,7 +111,7 @@ flowchart TD
     H --> I{新コメント？}
     I -->|はい| C
     I -->|なし| J["Phase 5: マージ
-    ユーザーに確認
+    依頼済み、またはリポジトリの条件を満たせばマージ。それ以外は確認
     gh pr merge --squash
     マージ状態を検証"]
 ```
